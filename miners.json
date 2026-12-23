@@ -5227,6 +5227,30 @@
       "maxDurationSeconds": 1200
     },
     {
+      "name": "thefmdev-gpu66",
+      "operator": "thefmdev",
+      "miner": "5CUMc744omAjj5jths8LnzorimS4Bm4hRtC5NYAbXCD3UgMF",
+      "endpoint": "https://flop-mining-66.thefmdev.com",
+      "model": "qwen/qwen3-14b",
+      "modelHash": "0x4f8fcb1427199f8eaeaab751b6df123366a5792d021a695223c2c78e9e2634ce",
+      "minEscrowFlop": 0.5,
+      "recommendedEscrowFlop": 1,
+      "maxTurns": 1024,
+      "maxDurationSeconds": 1200
+    },
+    {
+      "name": "thefmdev-gpu67",
+      "operator": "thefmdev",
+      "miner": "5D8F3JVzayYrbEXZPeAJSRLsn5u6CqdBsgTNfwAhQfxTVGS4",
+      "endpoint": "https://flop-mining-67.thefmdev.com",
+      "model": "qwen/qwen3-14b",
+      "modelHash": "0x4f8fcb1427199f8eaeaab751b6df123366a5792d021a695223c2c78e9e2634ce",
+      "minEscrowFlop": 0.5,
+      "recommendedEscrowFlop": 1,
+      "maxTurns": 1024,
+      "maxDurationSeconds": 1200
+    },
+    {
       "name": "r2d2-miner5",
       "operator": "r2d2-flop",
       "miner": "5DUfonC6oCqyAZ3ZUzwophjSUKZrKvjhNbAEBsTnU1jNE8uy",
