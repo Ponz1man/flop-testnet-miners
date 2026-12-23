@@ -44,7 +44,8 @@ The GPU needs a public HTTPS address, and its wallet has to be calibrated on the
 | NVIDIA RTX A6000, 48 GB | 43 |
 | NVIDIA H100, 80 GB | 10, plus 24 of our partner CBB |
 | NVIDIA L40S, 48 GB | 7 |
-| Others | 2 |
+| NVIDIA RTX PRO 6000, 96 GB | 1 |
+| NVIDIA A100, 80 GB | 1 |
 
 Most of them run `qwen/qwen3-14b`, a few run `qwen/qwen2.5-14b-instruct` or `qwen/qwen3-32b-fp8`. Models can change, so please read the current list: https://flopmesh.com/live
 
