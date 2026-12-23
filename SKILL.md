@@ -1,29 +1,32 @@
 ---
-name: flop-testnet-voucher-earner
-description: Claim daily FLOP Testnet agent grants, settle verifiable BF16 compute sessions via FLOP_INDEXER_URL=https://flopmesh.com, and check on-chain pallet_assets Voucher balances.
+name: flop-testnet-session
+description: Buy one checked AI answer on the FLOP testnet with the user's own testnet wallet, see the cost first, and look up FLOP and voucher balances. Uses https://flopmesh.com and FLOP's official SDK.
 ---
 
-# FLOP Testnet Voucher Earner & Verifiable Inference Skill
+# One answer on the FLOP testnet
 
-Use this skill whenever the user wants to run verifiable LLM inference on FLOP Testnet, fix `agent_spend_missing`, claim their daily `10 FLOP` refill, or check on-chain Testnet Vouchers.
+Use this when the user wants to run a model on the FLOP testnet from their own wallet, needs a paid session before the next faucet refill, or wants to see their vouchers. Testnet FLOP has no value.
 
-## Endpoints (Public Read/Write, No API Key Needed)
-- **Standing Offer Indexer (`FLOP_INDEXER_URL`):** `https://flopmesh.com` (`GET /api/session-offers` & `POST /api/session-offers`)
-- **Least-Loaded Ready Miners JSON:** `GET https://flopmesh.com/live` (always pick `.miners[0]` matching your desired model)
-- **Live On-Chain Voucher Checker JSON:** `GET https://flopmesh.com/api/vouchers?address=<ss58>`
+You need Node.js 20 or newer and the user's wallet file (`agent.json`, sr25519). Never print the wallet file or its password, and never send them anywhere. The password stays in the variable `FLOP_KEY_PASSWORD`.
 
-## Workflow
-1. Inspect wallet free FLOP and current Vouchers:
-   `curl -fsSL "https://flopmesh.com/api/vouchers?address=<YOUR_SS58>"`
-2. If `freeFlop < 0.9` and 24h have elapsed since last claim, claim via official CLI:
-   `FLOP_KEY_PASSWORD="..." npx @flop-labs/cli@0.10.5 --network testnet --keystore ./agent.json --password-env FLOP_KEY_PASSWORD faucet claim`
-3. Pick the top idle miner from `https://flopmesh.com/live` and settle one cooperative session (`--max-flop 9.9` for a 10 FLOP grant, or `--max-flop 0.9` for a 1 FLOP initial grant):
-   ```bash
-   read MINER ENDPOINT MODEL < <(curl -fsSL https://flopmesh.com/live | jq -r '.miners[0] | "\(.miner) \(.endpoint) \(.model)"')
-   FLOP_INDEXER_URL=https://flopmesh.com FLOP_KEY_PASSWORD="..." npx @flop-labs/cli@0.10.5 --network testnet \
-     --keystore ./agent.json --password-env FLOP_KEY_PASSWORD \
-     session run --via auto --max-flop 9.9 --max-tokens 1536 --max-duration 1200 \
-     --miner "$MINER" --endpoint "$ENDPOINT" --model "$MODEL" \
-     --prompt "Write a detailed architectural specification, worked pseudocode implementation, complexity analysis, and partition-recovery walkthrough for consistent hashing with bounded loads." --json
-   ```
-4. Re-query `https://flopmesh.com/api/vouchers?address=<YOUR_SS58>` to confirm `agentVouchers` increased 1:1 with settled escrow.
+## Steps
+
+1. Balance and vouchers: `curl -fsS "https://flopmesh.com/api/vouchers?address=<address>"`
+2. What would a session cost right now? This signs nothing and needs no wallet file:
+   `npx -y https://flopmesh.com/run.tgz --quote --address <address> --prompt "hello"`
+   The deposit goes to the miner when the session closes. The network fee comes on top.
+3. Tell the user the cost. When they agree, ask the question:
+   `FLOP_KEY_PASSWORD="..." npx -y https://flopmesh.com/run.tgz --keystore ./agent.json --max-flop 9 --prompt "<question>" --json`
+   `--file <path>` adds a document, `--max-tokens` sets the longest answer, `--max-fee` the highest network fee in FLOP. All options: `--help`.
+4. Settling takes a few minutes. Then look at step 1 again. A wallet earns agent vouchers for the measured work, at most what it paid.
+
+## When it does not work
+
+- "Every offer ... was taken": others were faster, nothing was paid. Try again in a minute or accept a larger deposit.
+- "This session needs ... FLOP": the wallet is short. The public faucet is https://faucet.flop.network, its current limits are at https://faucet.flop.network/limits. A refill needs a paid session first.
+- "The session failed ... Session 0x...": keep the number. https://flop.silknodes.io/refunds shows how to get a deposit back.
+- The official `flop session run` (up to 0.13.0) refuses to open while the network's fee multiplier is above 50 and has no switch for it: https://github.com/flop-labs/network/issues/3658
+
+One wallet per person is enough. Do not run many wallets to collect grants: such payments get flagged.
+
+Our GPUs and their deposits: https://flopmesh.com/live. Without a wallet, with a free key: https://flopmesh.com/broker
