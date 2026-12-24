@@ -2978,7 +2978,7 @@
       "maxDurationSeconds": 2400
     },
     {
-      "name": "babcoq-p9-6000ada",
+      "name": "babcoq-p9-l40s",
       "operator": "villenavesebastien-sys",
       "miner": "5G4K5MGgUuLsyyZfwvyhhkUsuMtZGpnJHZR8dvfUbg9fSjo6",
       "endpoint": "https://p9.88-216-68-121.sslip.io",
@@ -2987,7 +2987,7 @@
       "minEscrowFlop": 1.25,
       "recommendedEscrowFlop": 9.9,
       "maxTurns": 1024,
-      "maxDurationSeconds": 2400
+      "maxDurationSeconds": 1200
     },
     {
       "name": "detailyang-m2",
