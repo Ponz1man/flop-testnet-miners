@@ -245,16 +245,16 @@
       "maxDurationSeconds": 1200
     },
     {
-      "name": "babcoq-a40",
+      "name": "babcoq-p1-l40s",
       "operator": "villenavesebastien-sys",
       "miner": "5CcgsHuKndtEavLotwrsR1z5FjN6eakeGzw3j7ypb3SjZcR2",
       "endpoint": "https://p1.babcoq-nodes.net",
-      "model": "qwen/qwen3-8b",
-      "modelHash": "0x2dc476dabd39fb86d216e04f3c50313a22fa9e5bfa65f8e236557c30ddfaba55",
-      "minEscrowFlop": 0.99,
-      "recommendedEscrowFlop": 5,
+      "model": "qwen/qwen3-14b",
+      "modelHash": "0x4f8fcb1427199f8eaeaab751b6df123366a5792d021a695223c2c78e9e2634ce",
+      "minEscrowFlop": 1.25,
+      "recommendedEscrowFlop": 9.9,
       "maxTurns": 1024,
-      "maxDurationSeconds": 2400
+      "maxDurationSeconds": 1200
     },
     {
       "name": "chaindeai-m1",
