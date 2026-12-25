@@ -4431,12 +4431,12 @@
       "operator": "cantsleep18",
       "miner": "5H6ttcyRCbFapJkWjZAt7ACGtRWYSEpcSdqK74eKDTiQKq9s",
       "endpoint": "https://flop2.cantsleep.trade",
-      "model": "qwen/qwen3-4b",
-      "modelHash": "0xf2a08aee12ffc0695999ece482a09fc85dd3d6abed479ea7445533f42cc4da21",
-      "minEscrowFlop": 1.5,
-      "recommendedEscrowFlop": 2,
-      "maxTurns": 1024,
-      "maxDurationSeconds": 3600
+      "model": "qwen/qwen3-14b",
+      "modelHash": "0x4f8fcb1427199f8eaeaab751b6df123366a5792d021a695223c2c78e9e2634ce",
+      "minEscrowFlop": 12,
+      "recommendedEscrowFlop": 13,
+      "maxTurns": 20,
+      "maxDurationSeconds": 2400
     },
     {
       "name": "antju5",
