@@ -365,7 +365,7 @@
       "maxDurationSeconds": 2400
     },
     {
-      "name": "babcoq-l40s-p3",
+      "name": "babcoq-p3-l40s",
       "operator": "villenavesebastien-sys",
       "miner": "5EoLhxgbEg3kFmbKjKALSvAVorjciKXcSdaNVvihG8wyShUn",
       "endpoint": "https://p3.babcoq-nodes.net",
@@ -374,7 +374,7 @@
       "minEscrowFlop": 1.25,
       "recommendedEscrowFlop": 9.9,
       "maxTurns": 1024,
-      "maxDurationSeconds": 2400
+      "maxDurationSeconds": 1200
     },
     {
       "name": "antfunlife-5090",
@@ -887,16 +887,16 @@
       "maxDurationSeconds": 3600
     },
     {
-      "name": "babcoq-p4-6000ada",
+      "name": "babcoq-p4-l40s",
       "operator": "villenavesebastien-sys",
       "miner": "5EuxE98RzaKLFs866qui5McZG4yuGQ1kArJZdzDiaCASoitq",
       "endpoint": "https://p4.84-32-55-119.sslip.io",
       "model": "qwen/qwen3-14b",
       "modelHash": "0x4f8fcb1427199f8eaeaab751b6df123366a5792d021a695223c2c78e9e2634ce",
-      "minEscrowFlop": 0.99,
+      "minEscrowFlop": 1.25,
       "recommendedEscrowFlop": 9.9,
       "maxTurns": 1024,
-      "maxDurationSeconds": 2400
+      "maxDurationSeconds": 1200
     },
     {
       "name": "benjavayang-l4-2",
@@ -2963,10 +2963,10 @@
       "minEscrowFlop": 1.25,
       "recommendedEscrowFlop": 9.9,
       "maxTurns": 1024,
-      "maxDurationSeconds": 2400
+      "maxDurationSeconds": 1200
     },
     {
-      "name": "babcoq-p8-6000ada",
+      "name": "babcoq-p8-l40s",
       "operator": "villenavesebastien-sys",
       "miner": "5Fq2sgiYsRBEWkeCR4EtqNEPhd8qKxHTPejaEbYdKTAFwdAZ",
       "endpoint": "https://p8.88-216-68-121.sslip.io",
@@ -2975,7 +2975,7 @@
       "minEscrowFlop": 1.25,
       "recommendedEscrowFlop": 9.9,
       "maxTurns": 1024,
-      "maxDurationSeconds": 2400
+      "maxDurationSeconds": 1200
     },
     {
       "name": "babcoq-p9-6000ada",
@@ -4556,7 +4556,7 @@
       "minEscrowFlop": 1.24,
       "recommendedEscrowFlop": 9.9,
       "maxTurns": 1024,
-      "maxDurationSeconds": 2400
+      "maxDurationSeconds": 1200
     },
     {
       "name": "sunglee-h100-2",
