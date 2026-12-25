@@ -5494,7 +5494,7 @@
       "name": "babcoq-p14-l40s",
       "operator": "villenavesebastien-sys",
       "miner": "5Ci8KZWNnEFwbsyUmNBe2w1Jfobw1fDj37XPhJ9yMLyL5x48",
-      "endpoint": "https://p14.84-32-54-99.sslip.io",
+      "endpoint": "https://p14.babcoq-nodes.net",
       "model": "qwen/qwen3-14b",
       "modelHash": "0x4f8fcb1427199f8eaeaab751b6df123366a5792d021a695223c2c78e9e2634ce",
       "minEscrowFlop": 1.25,
