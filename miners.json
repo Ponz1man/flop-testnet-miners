@@ -5611,6 +5611,30 @@
       "maxDurationSeconds": 1200
     },
     {
+      "name": "thefmdev-gpu80",
+      "operator": "thefmdev",
+      "miner": "5Dfcs5KXnc8Wz3WNGmGPjdaHnMcUUJz4EzBrfeJyNBx56yyN",
+      "endpoint": "https://flop-mining-80.thefmdev.com",
+      "model": "qwen/qwen3-14b",
+      "modelHash": "0x4f8fcb1427199f8eaeaab751b6df123366a5792d021a695223c2c78e9e2634ce",
+      "minEscrowFlop": 0.5,
+      "recommendedEscrowFlop": 1,
+      "maxTurns": 1024,
+      "maxDurationSeconds": 1200
+    },
+    {
+      "name": "thefmdev-gpu81",
+      "operator": "thefmdev",
+      "miner": "5D4d4RWTEvkybMznxw6egTUFvM6VE4i7gWS1NyvDxEW6aD4Y",
+      "endpoint": "https://flop-mining-81.thefmdev.com",
+      "model": "qwen/qwen3-14b",
+      "modelHash": "0x4f8fcb1427199f8eaeaab751b6df123366a5792d021a695223c2c78e9e2634ce",
+      "minEscrowFlop": 0.5,
+      "recommendedEscrowFlop": 1,
+      "maxTurns": 1024,
+      "maxDurationSeconds": 1200
+    },
+    {
       "name": "0xhopa-18",
       "operator": "0xhopa",
       "miner": "5DMGqx4bTTr2GWmsHEDUzzN6Voo6QVqBapz82f5JKQXazy91",
